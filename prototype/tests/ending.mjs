@@ -253,6 +253,14 @@ try {
   assert.equal(portrait.height, 1350)
   assert.match(portrait.alt, /2027 .*The Year of Love\./)
   assert.equal(await p.isVisible('#share-card'), simulate)
+  const creator = p.locator('#keepsake #card-creator')
+  assert.equal(await creator.getAttribute('href'), 'https://x.com/zarkai_dev')
+  assert.equal(await creator.getAttribute('target'), '_blank')
+  assert.match(await creator.getAttribute('rel'), /\bnoopener\b/)
+  await p.focus('#replay')
+  await p.keyboard.press('Tab')
+  assert.ok(await creator.evaluate(el => el === document.activeElement))
+  await creator.tap({ trial: true })
   for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab']) {
     await p.keyboard.press(key)
     assert.ok(await p.evaluate(() =>
@@ -272,7 +280,7 @@ try {
       await p.waitForTimeout(200)
       await shot('fallback-' + width)
       const issues = await p.evaluate(() => {
-        const nodes = document.querySelectorAll('#portrait, #back, #save-card, #share-card, #replay, #card-status')
+        const nodes = document.querySelectorAll('#portrait, #back, #save-card, #share-card, #replay, #card-creator, #card-status')
         return [...nodes].filter(el => {
           const r = el.getBoundingClientRect()
           return r.x < 0 || r.y < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 ||

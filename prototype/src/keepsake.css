@@ -105,7 +105,7 @@
     100%,
     560px,
     calc(
-      (100vh - 156px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) *
+      (100vh - 208px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) *
         0.8
     )
   );
@@ -121,7 +121,7 @@
     100%,
     560px,
     calc(
-      (100vh - 204px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) *
+      (100vh - 256px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) *
         0.8
     )
   );
@@ -139,6 +139,25 @@
   justify-content: center;
   gap: 10px;
 }
+#card-creator {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 13px;
+  color: #ffe5ac;
+  text-shadow: 0 1px 4px #02071c;
+  text-decoration: none;
+  border-radius: 6px;
+}
+#card-creator span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#card-creator:hover {
+  color: white;
+}
 #keepsake #card-status {
   position: static;
   margin: 0;
@@ -154,6 +173,7 @@
   text-shadow: 0 1px 4px #000;
 }
 #open-card:focus-visible,
+#card-creator:focus-visible,
 .card-actions > *:focus-visible {
   outline: 2px solid #fff1bb;
   outline-offset: 4px;
@@ -174,7 +194,7 @@
       100%,
       calc(
         (
-            100vh - 168px - env(safe-area-inset-top) -
+            100vh - 220px - env(safe-area-inset-top) -
               env(safe-area-inset-bottom)
           ) *
           0.8
@@ -186,7 +206,7 @@
       100%,
       calc(
         (
-            100vh - 216px - env(safe-area-inset-top) -
+            100vh - 268px - env(safe-area-inset-top) -
               env(safe-area-inset-bottom)
           ) *
           0.8

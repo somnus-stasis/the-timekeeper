@@ -26,11 +26,15 @@ AGENTS.md
 
 # Only the screenshots referenced in the public guides are shared
 /previews/*
-!/previews/polish-butterfly.jpg
-!/previews/polish-finale.jpg
-!/previews/phase6c-magic.jpg
-!/previews/phase6c-portrait.jpg
-!/previews/phase6c-matrix.jpg
+!/previews/brushes.jpg
+!/previews/butterfly.jpg
+!/previews/fireworks.jpg
+!/previews/hand-tracking.jpg
+!/previews/magic-guide.jpg
+!/previews/mobile-heart.jpg
+!/previews/sky-magic.jpg
+!/previews/time-freeze.jpg
+!/previews/wish-cards.jpg
 
 # Environment, local hosting state and credentials
 .env*

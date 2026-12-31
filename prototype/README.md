@@ -60,7 +60,7 @@ A local worker checks the newest mark and up to two adjoining strokes. Leave a s
 
 If the worker stops responding, a single timer follows the oldest pending sketch. After 1.5 seconds the app terminates the worker and checks the remaining sketches locally. Undo and Clear remove pending requests. Feedback runs after the stroke ends, so the message and sound can also play for held stars and local matches.
 
-[Desktop preview](../previews/phase6c-magic.jpg) · [Portrait preview](../previews/phase6c-portrait.jpg) · [All brushes](../previews/phase6c-matrix.jpg)
+[Desktop preview](../previews/sky-magic.jpg) · [Portrait preview](../previews/mobile-heart.jpg) · [All brushes](../previews/brushes.jpg)
 
 ## Midnight
 

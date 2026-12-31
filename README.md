@@ -1,12 +1,16 @@
 # The Timekeeper
 
-Paint the night sky over Jakarta, turn your drawing into fireworks and take home a New Year’s wish card. Made by @zarkai_dev.
+Paint the night sky over Jakarta, turn your drawing into fireworks and take home a New Year’s wish card.
 
-![A butterfly takes flight above Monas from a rainbow infinity stroke](previews/polish-butterfly.jpg)
+**[Try the live demo](https://the-timekeeper-89g.pages.dev/)** · [Magic Guide](#magic-guide) · [Gallery](#gallery) · [Wish cards](#wish-cards) · [Run locally](#run-locally)
 
-## Paint Your Sky
+[![A butterfly takes flight above Monas from a rainbow infinity stroke](previews/butterfly.jpg)](https://the-timekeeper-89g.pages.dev/)
 
-Drag with a mouse or finger, or opt in to hand tracking. Pick from seven colours and four brushes. Open **?** for the animated Magic Guide and an interactive tutorial.
+## Magic Guide
+
+Try **Prism** and draw a sideways 8 in one continuous stroke. Start at the crossing and finish there. Lift your finger or release the mouse to watch a butterfly take flight.
+
+Open **?** to replay any example or start the interactive tutorial. All six effects work with every brush and colour.
 
 | Try this | Watch for |
 | --- | --- |
@@ -17,11 +21,35 @@ Drag with a mouse or finger, or opt in to hand tracking. Pick from seven colours
 | Draw a wave | An aurora rises along the stroke |
 | Hold still on the sky | A star grows at your fingertip |
 
-After your first mark, select **I’m ready for 2027**. The simulated clock pauses at 23:59:59. Hold to make a wish, then release to light up the city. **Open my card** turns your drawing into a PNG with one of 30 messages across six themes.
+For hands-free painting, choose **Use camera** and **Hand outline only**. Point to draw, open your palm to finish and hold up a V to change tools. [See all gestures and controls](prototype/README.md#magic-guide).
 
-![Golden 2027 numerals and fireworks over the Jakarta skyline](previews/polish-finale.jpg)
+## Gallery
 
-[Full guide and gestures](prototype/README.md#magic-guide) · [Brush gallery](previews/phase6c-matrix.jpg) · [Portrait preview](previews/phase6c-portrait.jpg)
+| Learn a shape | Combine effects |
+| --- | --- |
+| ![Magic Guide showing how a circle becomes a spiral galaxy](previews/magic-guide.jpg) | ![A galaxy, shooting stars, a heart and an aurora above Jakarta](previews/sky-magic.jpg) |
+| **Paint with a hand outline** | **Freeze the city** |
+| ![A heart constellation with a simulated hand skeleton in the preview](previews/hand-tracking.jpg) | ![A rainbow brushstroke stays bright as the city turns silver during a firework charge](previews/time-freeze.jpg) |
+
+[All 28 brush and colour combinations](previews/brushes.jpg) · [Portrait mode on a phone](previews/mobile-heart.jpg)
+
+The hand preview uses simulated landmarks. You can play the full experience with a mouse or touchscreen.
+
+## Wish cards
+
+After your first mark, select **I’m ready for 2027**. The simulated clock pauses at 23:59:59. Hold to make a wish, then release to light up the city.
+
+![Golden 2027 numerals and fireworks over the Jakarta skyline](previews/fireworks.jpg)
+
+Choose **Open my card** to see how your drawing shapes your wish. Each of the six themes has five messages. Save the result as a 1080 × 1350 PNG or share it on supported devices.
+
+![Six illustrated wish cards for Courage, Peace, Discovery, Love, Growth and Abundance](previews/wish-cards.jpg)
+
+## Tech stack
+
+- **TypeScript and Vite** build the static site.
+- **Three.js, WebGL 2 and Canvas 2D** render the brushes, city reflections, fireworks and cards.
+- **MediaPipe** tracks hand gestures locally after consent. **Web Audio** plays the piano and sound effects.
 
 ## Run locally
 
@@ -42,7 +70,9 @@ npm --prefix prototype test
 npm --prefix prototype run build
 ```
 
-The static site is **`prototype/dist/`**. For Cloudflare Pages, use the repository root as the working directory, Node.js 24 and `npm ci && npm --prefix prototype ci && npm --prefix prototype run build`. Set the output directory to `prototype/dist`. No backend or API keys are required.
+The static site is **`prototype/dist/`**. For Cloudflare Pages, use the repository root as the working directory, Node.js 24 and `npm ci && npm --prefix prototype ci && npm --prefix prototype test && npm --prefix prototype run build`. Set the output directory to `prototype/dist`. No backend or API keys are required.
+
+See [browser checks](prototype/README.md#check-the-prototype) for more coverage. Optional hand tests and session benchmarks use [fist.jpg](https://storage.googleapis.com/mediapipe-assets/fist.jpg) and [right_hands.jpg](https://storage.googleapis.com/mediapipe-assets/right_hands.jpg). Place the fixtures in `.local/` at the repository root, keeping their filenames.
 
 ### Link previews
 
@@ -50,9 +80,9 @@ The [1200 × 630 social card](public/paint-your-sky.jpg) ships with the site. Th
 
 To regenerate the JPEG with Chrome installed, run `node prototype/scripts/share-card.mjs` from the repository root. The renderer uses local artwork, fonts and the same butterfly as the painting tool.
 
-See [browser checks](prototype/README.md#check-the-prototype) for more coverage. Optional hand tests and session benchmarks use [fist.jpg](https://storage.googleapis.com/mediapipe-assets/fist.jpg) and [right_hands.jpg](https://storage.googleapis.com/mediapipe-assets/right_hands.jpg). Place the fixtures in `.local/` at the repository root, keeping their filenames.
+## Credits
 
-## Assets
+Made by [@zarkai_dev](https://x.com/zarkai_dev).
 
 - The four Jakarta skies are aligned ImageGen illustrations. The hourglass is an original SVG.
 - **Quiet Hours** is a locally synthesized piano loop. Its [generator](prototype/scripts/piano.mjs) is included. **Last Day** is an original piano and strings score made with Sound.

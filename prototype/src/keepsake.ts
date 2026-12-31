@@ -76,6 +76,11 @@ export function createKeepsake(
         </button>
         <button id="replay" type="button">Paint again</button>
       </div>
+      <a id="card-creator" href="https://x.com/zarkai_dev" target="_blank" rel="noopener noreferrer"
+         aria-label="Made by @zarkai_dev on X (opens in a new tab)">
+        Made by <span>@zarkai_dev</span>
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg>
+      </a>
     </div>`
   const status = document.createElement('p')
   status.id = 'card-status'
