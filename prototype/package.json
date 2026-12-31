@@ -1,0 +1,14 @@
+{
+  "name": "timekeeper-paint-your-sky",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "npm --prefix .. run predev",
+    "dev": "node ../node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5179 --strictPort",
+    "prebuild": "npm --prefix .. run predev",
+    "build": "node ../node_modules/typescript/bin/tsc --noEmit && node ../node_modules/vite/bin/vite.js build",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "@types/three": "0.187.0" }
+}

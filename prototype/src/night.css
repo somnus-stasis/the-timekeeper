@@ -1,0 +1,152 @@
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource/dm-sans/latin-500.css';
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #060f25;
+  color: #fff2d1;
+}
+body {
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  background: radial-gradient(
+    ellipse at 54% 72%,
+    #632d63,
+    #132957 47%,
+    #060e28 76%,
+    #03081a
+  );
+}
+#night,
+#stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#night {
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  transition: filter 420ms ease-out;
+}
+#night[data-frozen] {
+  filter: saturate(0.22) brightness(1.08);
+  transition-duration: 680ms;
+}
+#night[data-frozen]::after {
+  background-color: #a8d9ff12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #night[data-frozen]::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: var(--origin-x);
+    top: var(--origin-y);
+    width: 512px;
+    height: 512px;
+    background: radial-gradient(circle closest-side,
+      transparent 47%, #beeaff0a 72%, #e6fbff26 82%,
+      #e6fbff56 84%, #f0ffff8a 84.5%, #d0f4ff24 85%, transparent 92%);
+    animation: freeze-wave 1.05s cubic-bezier(.15,.52,.34,1) forwards;
+  }
+  @keyframes freeze-wave {
+    from { transform: translate(-50%, -50%) scale(.04); opacity: 0 }
+    15% { opacity: 1 }
+    100% { transform: translate(-50%, -50%) scale(var(--reach)); opacity: 0 }
+  }
+}
+#night canvas,
+#night img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#cityplate {
+  position: absolute;
+  mask-image: linear-gradient(transparent, #000 28%);
+  will-change: transform;
+}
+#night::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      #03091980,
+      transparent 17%,
+      transparent 69%,
+      #02081926 78%,
+      #03081791 100%
+    ),
+    radial-gradient(ellipse at center, transparent 52%, #01061d70);
+}
+#stage {
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+#magic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* The city moves behind these controls on every frame. Avoid re-blurring
+   the same small glass panels when the renderer is already under load. */
+body[data-lite] :is(.hud-camera, .hud-palette, #charge) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: rgba(7, 13, 36, 0.84);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #magic {
+    transition: opacity 0.6s;
+  }
+}
+[data-ending='wish'] #magic {
+  opacity: 0.26;
+}
+[data-ending='release'] #magic {
+  opacity: 0.14;
+}
+#stage[data-brush='active'] {
+  cursor: none;
+}
+#graphics-lost {
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid #f8d19285;
+  color: #ffe7b5;
+  background: #0b132b;
+  text-align: center;
+  font: 500 22px/1.4 'Cormorant Garamond', serif;
+}
+#graphics-lost::backdrop {
+  background: #060f25cc;
+}
+#graphics-lost a {
+  color: inherit;
+  display: inline-block;
+  padding: 12px;
+  font: 16px/1.4 'DM Sans', sans-serif;
+}
+#unsupported {
+  margin: 30vh auto;
+  position: relative;
+  width: min(80%, 32rem);
+  font:
+    500 1.5rem/1.4 'Cormorant Garamond',
+    serif;
+}

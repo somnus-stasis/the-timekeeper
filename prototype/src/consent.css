@@ -1,0 +1,96 @@
+#camera-consent {
+  width: min(390px, 100vw - 28px);
+  max-height: calc(100dvh - 24px);
+  padding: 30px 24px 18px;
+  border: 1px solid #e8c78d80;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at top, #253359, #111a36 60%, #0b132b);
+  box-shadow: 0 22px 72px #01051099;
+  color: var(--hud-cream);
+  font: 500 14px/1.5 var(--hud-sans);
+  pointer-events: auto;
+}
+#camera-consent::backdrop {
+  background: #02071b99;
+}
+#camera-consent h2 {
+  margin: 0 36px 8px 0;
+  font: italic 600 clamp(24px, 7.7vw, 33px)/1.35 var(--hud-serif);
+}
+#camera-consent p {
+  color: #d5dcef;
+  margin: 0 0 18px;
+}
+#camera-consent svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+#camera-cancel {
+  position: absolute;
+  inset: 5px 5px auto auto;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+}
+#camera-consent button:not(#camera-cancel) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border: 1px solid #d8c59b70;
+  border-radius: 15px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.4;
+}
+#camera-outline {
+  background: linear-gradient(120deg, #fff0bd, #edc284);
+  color: #172039;
+}
+#camera-video {
+  background: #0b112a66;
+}
+#camera-consent button:hover {
+  border-color: #ffedbf;
+  box-shadow: 0 0 14px #f7c76729;
+}
+#camera-consent button:focus-visible {
+  outline: 2px solid #ffe7ac;
+  outline-offset: 3px;
+}
+#camera-consent small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.87;
+}
+#camera-consent .camera-switch {
+  margin: 16px 0 0;
+  font-size: 12px;
+  text-align: center;
+}
+@media (max-width: 360px), (max-height: 390px) {
+  #camera-consent {
+    padding: 16px;
+  }
+  #camera-consent h2 {
+    font-size: 25px;
+  }
+  #camera-consent p {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  #camera-consent button:not(#camera-cancel) {
+    margin-top: 8px;
+    padding: 7px 10px;
+    font-size: 15px;
+  }
+  #camera-consent .camera-switch {
+    margin-top: 10px;
+  }
+}

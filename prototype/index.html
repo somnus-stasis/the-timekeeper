@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#060f25">
+    <title>The Timekeeper · Paint Your Sky</title>
+    <meta name="description" content="Paint Jakarta’s night sky with your hands, mouse or touch. Turn your drawings into fireworks, make a wish for 2027 and save your own wish card.">
+    <meta name="author" content="@zarkai_dev">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Timekeeper">
+    <meta property="og:title" content="The Timekeeper · Paint Your Sky">
+    <meta property="og:description" content="Draw a butterfly over Jakarta, turn your art into fireworks and make a wish for 2027.">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Timekeeper. A golden butterfly trails rainbow stardust above Monas and the Jakarta skyline at night.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@zarkai_dev">
+    <meta name="twitter:title" content="The Timekeeper · Paint Your Sky">
+    <meta name="twitter:description" content="Draw a butterfly over Jakarta, turn your art into fireworks and make a wish for 2027.">
+    <meta name="twitter:image:alt" content="The Timekeeper. A golden butterfly trails rainbow stardust above Monas and the Jakarta skyline at night.">
+    <link rel="icon" href="/hourglass.svg">
+    <link rel="preload" as="image" href="/art/night.webp" fetchpriority="high">
+    <style>
+      #boot { position:fixed; inset:0; z-index:99; background:#060f25; color:#ffe7b5; text-align:center; padding:40vh 1rem 0; font:italic 24px/1.4 Georgia,serif }
+      #boot a { display:inline-block; padding:12px 20px; border:1px solid #f8d19285; border-radius:32px; color:inherit; font:16px system-ui }
+      #boot a[hidden] { display:none }
+    </style>
+  </head>
+  <body>
+    <div id="boot"><p role="status">Lighting the sky…</p><a href="" hidden>Reload</a></div>
+    <canvas id="stage" aria-label="Paint the night sky by dragging across it"></canvas>
+    <div id="hud"></div>
+    <script>
+      function showLoadError(event) {
+        if (event && event.target !== window && !(event.target instanceof HTMLScriptElement)) return
+        const panel = document.getElementById('boot')
+        if (!panel) return
+        panel.querySelector('p').textContent = 'The sky is taking longer to load. Check your connection and try again.'
+        panel.querySelector('a').hidden = false
+      }
+      window.addEventListener('error', showLoadError, true)
+      const bootTimeout = setTimeout(showLoadError, 15000)
+      document.addEventListener('skyready', () => {
+        clearTimeout(bootTimeout)
+        window.removeEventListener('error', showLoadError, true)
+        document.getElementById('boot').remove()
+      }, { once: true })
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

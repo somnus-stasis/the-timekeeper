@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#071426" />
+    <meta
+      name="description"
+      content="Hold the last second of 2026 in Jakarta. Make a silent wish and discover your card for 2027."
+    />
+    <title>The Timekeeper · One last day. One wish.</title>
+    <link rel="icon" href="/hourglass.svg" />
+    <link rel="preload" as="image" href="/art/dawn.webp" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-phase="intro">
+    <div id="city" aria-hidden="true">
+      <img id="dawn" src="/art/dawn.webp" alt="" fetchpriority="high" />
+      <img id="day" src="/art/day.webp" alt="" />
+      <img id="dusk" src="/art/dusk.webp" alt="" />
+      <img id="night" src="/art/night.webp" alt="" />
+    </div>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div id="shade"></div>
+    <canvas id="magic" aria-hidden="true"></canvas>
+    <header>
+      <button id="home" aria-label="Return to opening">
+        <img src="/hourglass.svg" width="32" height="38" alt="" /><span
+          >The Timekeeper</span
+        >
+      </button>
+      <div class="right">
+        <button id="camera" hidden>Use camera</button>
+        <button
+          id="sound"
+          aria-label="Mute sound"
+          title="Mute sound"
+          aria-pressed="true"
+        >
+          <i></i><i></i><i></i><i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="intro">
+        <div class="hero">
+          <div class="eyebrow decor">31 December 2026</div>
+          <h1>The Timekeeper</h1>
+          <p>One last day. One wish.</p>
+        </div>
+        <div class="bottom">
+          <button class="primary" id="begin">
+            Begin <span class="arrow"></span>
+          </button>
+        </div>
+      </section>
+      <section id="choose" hidden>
+        <div class="hero">
+          <div class="eyebrow decor">Jakarta · 06:00</div>
+          <h2>How will you move time?</h2>
+          <p>Think of something to leave behind.</p>
+        </div>
+        <div class="bottom">
+          <div class="actions">
+            <button id="hand" class="primary">
+              <svg
+                width="24"
+                height="26"
+                viewBox="0 0 24 26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6 14V5a1.7 1.7 0 0 1 3.4 0v6V3a1.7 1.7 0 0 1 3.4 0v8-7a1.7 1.7 0 0 1 3.4 0v8-5a1.7 1.7 0 0 1 3.4 0v10a7.4 7.4 0 0 1-13 5L1 13a1.9 1.9 0 0 1 3-2Z"
+                /></svg
+              ><span>Use my hand</span>
+            </button>
+            <button id="pointer" class="ghost">Mouse or touch</button>
+          </div>
+          <small id="privacy" role="status"
+            >Camera stays on your device. No recording.</small
+          >
+        </div>
+      </section>
+      <section id="journey" hidden>
+        <div id="clock">
+          <svg id="dial" viewBox="-160 -160 320 320" aria-hidden="true"></svg
+          ><time>06:00:00</time>
+        </div>
+        <div id="controls" class="bottom">
+          <p id="hint"></p>
+          <div id="scrub">
+            <button id="pause" aria-label="Pause time"><span></span></button>
+            <input
+              aria-label="Time of day"
+              type="range"
+              min="0"
+              max="10000"
+              step="1"
+              value="0"
+            />
+          </div>
+          <button class="primary" id="hold" hidden>Hold time</button>
+        </div>
+      </section>
+      <section id="release" hidden>
+        <div class="hero">
+          <div class="eyebrow decor">Happy New Year</div>
+          <h2 id="year">2027</h2>
+          <p id="reveal"></p>
+        </div>
+        <div class="bottom">
+          <button id="view" class="primary">
+            View my card <span class="arrow"></span>
+          </button>
+        </div>
+      </section>
+      <section id="card" hidden>
+        <canvas width="1080" height="1350" id="portrait" role="img"></canvas>
+        <div class="details">
+          <div class="eyebrow">01 January 2027</div>
+          <h2>Your 2027 card</h2>
+          <a class="primary" id="save" download="The-Timekeeper-2027.png"
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg
+            >Save image</a
+          >
+          <button class="plain" id="replay">
+            <span aria-hidden="true">↻</span> Start again
+          </button>
+        </div>
+      </section>
+    </main>
+    <div id="notice" role="status"></div>
+    <footer>@zarkai_dev</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
